@@ -1,0 +1,283 @@
+/* =========================
+   Boletín Digital - style.css
+   MODIFICADO (sin modo oscuro / más cuadrado)
+   ========================= */
+
+/* ---------- Variables / Paleta ---------- */
+:root{
+  --color1: #622739;
+  --color2: #8c3953;
+  --color3: #c75776;
+  --color4: #ff8aa8;
+  --color5: #ffc5e3;
+
+  --nav-bg: #5b1a2f;
+  --nav-hover: #7d2a42;
+  --nav-accent: #f4c6d3;
+  --nav-text: #fff8f9;
+
+  --panel-bg: #ffffff;
+  --card-bg: #fff4f8;
+  --muted: #6b4b52;
+  --border: #f3c8d6;
+}
+
+/* ---------- Reset / Base ---------- */
+*{ box-sizing: border-box; margin:0; padding:0; }
+html,body{ height:100%; font-family: "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body{
+  color: var(--color1);
+  background: linear-gradient(135deg,
+    var(--color1) 0%,
+    var(--color2) 20%,
+    var(--color3) 50%,
+    var(--color4) 75%,
+    var(--color5) 100%);
+  line-height:1.35;
+}
+
+/* * ---- NUEVA REGLA: Interfaz cuadrada ----
+ * Esto elimina el border-radius de casi todo. 
+ * Se mantiene el del .logo-container (círculo) 
+*/
+input, button, .card, .admin-card, .lista-item, .prof-menu-btn, .nav-btn, .dropbtn, .dropdown-content, .foto-escuela, #boletin-excel, .datos-form, #prof-boletin-excel, .admin-card input, .admin-card select, .dropdown-content a, #admin-boletin-excel {
+  border-radius: 0 !important;
+}
+/* ---- Fin de la nueva regla ---- */
+
+
+/* ---------- NAVBAR (fija arriba) ---------- */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 18px;
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  position: sticky;
+  top:0;
+  z-index:300;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.14);
+}
+.logo-container{
+  width:52px; height:52px; background: white; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 0 8px rgba(255,255,255,0.25);
+}
+.nav-logo{ width:40px; height:40px; object-fit:contain; }
+.nav-left{ display:flex; align-items:center; gap:12px; }
+.nav-title{ font-weight:700; color:var(--nav-accent); font-size:1.02rem; }
+.nav-links{ display:flex; gap:10px; align-items:center; }
+
+/* common nav button */
+.nav-btn{
+  background: var(--nav-accent);
+  color: var(--nav-bg);
+  padding:8px 12px;
+  /* border-radius:8px; */ /* <- Eliminado por regla global */
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+  transition: 120ms;
+  text-decoration:none;
+}
+.nav-btn:hover{ background: var(--nav-hover); color: var(--nav-text); }
+
+/* dropdown in navbar */
+.dropdown{ position: relative; display:inline-block; }
+.dropbtn{ background: var(--nav-hover); color: var(--nav-text); padding:8px 12px; border:none; cursor:pointer; font-weight:700; }
+.dropdown-content{ display:none; position:absolute; right:0; background:white; color:var(--color1); min-width:180px; box-shadow:0 8px 20px rgba(0,0,0,0.18); overflow:hidden; z-index:400; }
+.dropdown-content a{ display:block; padding:10px 12px; text-decoration:none; color:var(--color1); font-weight:600; }
+.dropdown-content a:hover{ background:var(--color5); }
+.dropdown:hover .dropdown-content{ display:block; }
+
+/* ---------- LOGIN LAYOUT (index.html) - preserved structure ---------- */
+#container{ display:flex; height: calc(100vh - 74px); }
+#info-institucion{ flex:1.1; background:white; display:flex; align-items:center; justify-content:center; padding:40px; box-shadow: inset -6px 0 18px rgba(0,0,0,0.06); }
+.info-content{ text-align:justify; max-width:720px; padding:8px; }
+.foto-escuela{ width:100%; max-height:420px; object-fit:cover; margin-bottom:18px; }
+
+#login-section{ flex:1; display:flex; align-items:center; justify-content:center; background: linear-gradient(135deg, var(--color1), var(--color3), var(--color5)); padding:24px; }
+.card{ background:white; padding:36px; box-shadow:0 12px 30px rgba(0,0,0,0.18); width:420px; text-align:center; }
+.logo{ width:140px; margin-bottom:12px; }
+h2{ color:var(--color1); margin:8px 0; font-size:1.5rem; }
+h3{ color:var(--color2); margin-bottom:14px; font-weight:500; }
+input{ width:90%; padding:12px; margin:10px 0; border:2px solid var(--color3); font-size:1rem; }
+button{ background:var(--color3); color:white; padding:12px 20px; border:none; cursor:pointer; font-weight:800; }
+button:hover{ background:var(--color2); }
+#login-error{ color:#b00000; margin-top:8px; }
+
+/* ---------- GLOBAL UTILITIES ---------- */
+.container-wide{ max-width:1200px; margin:0 auto; padding:12px; }
+.panel-title{ font-size:1.25rem; font-weight:800; margin-bottom:12px; color:var(--color1); }
+
+/* ---------- ALUMNO PANEL (boletin.html) ---------- */
+.panel-alumno-bg{ background: white; min-height: calc(100vh - 74px); display:flex; flex-direction:column; color:var(--color1); }
+.panel-alumno{ width:100%; margin:0; padding:22px 24px; max-width:none; box-shadow:none; }
+
+/* Navbar tabs for alumno are .nav-tab (added to nav-links) */
+.nav-tab{ background: var(--nav-accent); color:var(--nav-bg); padding:8px 10px; border:none; font-weight:700; cursor:pointer; }
+.nav-tab:hover{ background:var(--nav-hover); color:var(--nav-text); }
+
+/* tab content */
+.tab-content{ display:none; }
+.tab-content.active{ display:block; }
+
+/* boletin table styles */
+.boletin-container{ overflow:auto; margin-bottom:18px; }
+#boletin-excel{ width:100%; border-collapse:separate; border-spacing:0; border:2px solid #e0a9b9; overflow:hidden; background:white; }
+#boletin-excel thead th{ background:var(--color2); color:white; padding:10px 8px; text-transform:uppercase; font-size:0.9rem; border-right:1px solid var(--color3); }
+#boletin-excel td{ padding:8px 6px; text-align:center; border-top:1px solid #f2c5d2; border-right:1px solid #f2c5d2; min-width:110px; font-size:0.95rem; }
+#boletin-excel td:first-child{ text-align:left; padding-left:14px; font-weight:700; color:var(--color1); }
+#boletin-excel tr:nth-child(even) td{ background:#fff4f8; }
+#boletin-excel tr:hover td{ background:#ffe8f0; transition:0.12s; }
+
+/* mis datos form */
+.datos-form{ 
+  display:flex; 
+  flex-direction:column; 
+  gap:12px; 
+  width:100%; 
+  max-width:520px; 
+  background: var(--card-bg); 
+  padding:18px; 
+  border:2px solid var(--border);
+
+  /* === LÍNEAS AÑADIDAS === */
+  /* Centra el formulario y le da un margen superior */
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 12px;
+  /* ======================== */
+}
+
+/* ---------- PROFESSOR - DASHBOARD (two columns) ---------- */
+.prof-main{ display:flex; min-height: calc(100vh - 74px); background: var(--panel-bg); color:var(--color1); }
+
+/* sidebar */
+.prof-sidebar{ width: auto; min-width:180px; max-width:260px; background: var(--card-bg); border-right:1px solid var(--border); padding:14px 12px; }
+.prof-menu{ display:flex; flex-direction:column; gap:12px; }
+
+/* menu buttons same size (height/padding/font) - auto width but consistent look */
+.prof-menu-btn{
+  background:#c75776;
+  border:1px solid var(--border);
+  padding: 12px 14px;
+  text-align:left;
+  font-weight:800;
+  cursor:pointer;
+  transition:120ms;
+  width:100%;
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  box-shadow:0 4px 10px rgba(0,0,0,0.03);
+}
+.prof-menu-btn:hover{ background:#fff6fb; transform:translateY(-2px); }
+.prof-menu-btn.active{ background:var(--color3); color:white; border-color:var(--color3); transform:none; }
+
+/* content area */
+.prof-content{ flex:1; padding:20px; overflow:auto; }
+
+/* search */
+.search-header{ margin-bottom:8px; }
+#buscar-alumno{ width:100%; padding:10px; border:2px solid var(--color3); font-weight:600; }
+
+/* lista alumnos */
+.lista-alumnos{ margin-top:10px; display:flex; flex-direction:column; gap:10px; max-height:66vh; overflow:auto; padding-right:6px; }
+.lista-item{ background:white; border:1px solid var(--border); padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.lista-item:hover{ background:#fff7fb; }
+
+/* actions row on boletin */
+.actions-row{ display:flex; gap:8px; margin:10px 0 6px; }
+
+/* small button variations */
+.save-btn{ background:var(--color3); color:white; padding:8px 12px; border:none; font-weight:800; cursor:pointer; }
+.save-btn.small{ padding:6px 8px; font-size:0.9rem; }
+
+
+/* =========================================== */
+/* ===== INICIO: CAMBIO DE ESTILO (Línea 229) ===== */
+/* =========================================== */
+/* professor & admin table */
+#prof-boletin-excel,
+#admin-boletin-excel { 
+  width:100%; border-collapse:collapse; background:white; 
+}
+#prof-boletin-excel thead th,
+#admin-boletin-excel thead th { 
+  background:var(--color2); color:white; padding:10px; border:1px solid #e7aebd; font-weight:800; text-transform:uppercase; font-size:0.85rem; 
+}
+#prof-boletin-excel td,
+#admin-boletin-excel td { 
+  padding:8px; border:1px solid #f4c0d0; text-align:center; font-size:0.95rem; 
+}
+#prof-boletin-excel td:first-child,
+#admin-boletin-excel td:first-child { 
+  text-align:left; padding-left:12px; font-weight:700; color:var(--color1); 
+}
+/* ========================================= */
+/* ===== FIN: CAMBIO DE ESTILO ===== */
+/* ========================================= */
+
+
+/* ---------- ADMIN layout (two columns) ---------- */
+/* Estas reglas ahora se usan dentro del .prof-main */
+.admin-card{ background:white; border:1px solid var(--border); padding:12px; box-shadow:0 6px 18px rgba(0,0,0,0.03); }
+.admin-card h3{ margin-bottom:8px; color:var(--color1); }
+
+/* form controls admin */
+.admin-card input, .admin-card select{ width:100%; padding:8px; margin:8px 0; border:1px solid var(--border); }
+
+/* danger */
+.save-btn.danger, .danger{ background:#c0392b; color:white; }
+
+/* helper */
+.muted{ color:var(--muted); font-size:0.95rem; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px){
+  #container{ flex-direction:column; height:auto; }
+  #info-institucion, #login-section{ width:100%; box-shadow:none; }
+  .prof-main{ flex-direction:column; }
+  .prof-sidebar{ width:100%; display:flex; overflow:auto; padding:10px; gap:8px; }
+  .prof-menu{ flex-direction:row; }
+  .prof-menu-btn{ width:auto; min-width:120px; white-space:nowrap; }
+  /* .admin-main{ flex-direction:column; padding:10px; } -> (reemplazado por .prof-main) */
+  .lista-alumnos{ max-height:40vh; }
+}
+
+/* ---------- DARK MODE (ELIMINADO) ---------- */
+
+
+/* ================================================= */
+/* ===== INICIO: CÓDIGO NUEVO AÑADIDO (Admin) ===== */
+/* ================================================= */
+
+/* Reglas para ocultar/mostrar secciones de panel (Profesor y Admin) */
+.prof-section {
+  display: none;
+}
+.prof-section.active {
+  display: block;
+}
+
+/* Layout para la pestaña "Gestionar Usuarios" del Admin */
+.admin-usuarios-layout {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap; /* Para que en responsive se pongan uno abajo del otro */
+}
+/* Cada columna (lista y form) toma 50% de espacio */
+.admin-usuarios-layout > .admin-card {
+  flex: 1;
+  min-width: 300px; /* Ancho mínimo antes de que se envuelva */
+}
+
+/* =============================================== */
+/* ===== FIN: CÓDIGO NUEVO AÑADIDO (Admin) ===== */
+/* =============================================== */
+
+
+/* ---------- FIN del CSS ---------- */
